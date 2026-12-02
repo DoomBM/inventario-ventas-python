@@ -1,3 +1,4 @@
+import Historiales
 inventario = []
 categorias = []
 estado = {"siguiente_id": 1}
@@ -5,7 +6,8 @@ estado = {"siguiente_id": 1}
 
 def mostrar_inventario():
     for producto in inventario:
-        print(f"ID: {producto['ID']}- '{producto['nombre']}'")
+        print(f"ID: {producto['ID']}")
+        print(f"Nombre: {producto['nombre']}")
         print(f"En existencia: {producto['stock']}")
         print(f"Costo: ${producto['costo']}")
         print(f"Precio: ${producto['precio']}")
@@ -19,7 +21,7 @@ def mostrar_producto(producto):
     print(f"ID: {producto['ID']}")
     print(f"Nombre: {producto['nombre']}")
     print(f"En existencia: {producto['stock']}")
-    print(f"Costo: ${producto['costo']}")
+    print(f"Costo: ${producto['costo']} ")
     print(f"Precio: ${producto['precio']}")
     print(f"Categoría: {producto['categoria']}")
     print("-" * 30)
@@ -52,7 +54,7 @@ def agregar_producto():
                 print("Ingrese un precio valido")
         while True:
             try:
-                stock = int(input("¿Cuantos deseas agregar?:"))
+                stock = int(input("¿Cuantas unidades deseas agregar?: "))
                 if stock >= 0:
                     break
                 print("El stock no puede ser negativo.")
@@ -60,7 +62,7 @@ def agregar_producto():
                 print("Esa cantidad no es valida")
 
         while True:
-            categoria = input("¿A que categoria permanece?").strip().lower()
+            categoria = input("¿A que categoria permanece?: ").strip().lower()
             if categoria in categorias:
                 break
             else:
@@ -83,12 +85,13 @@ def agregar_producto():
         inventario.append(producto)
         print("\nProducto agregado")
 
-        agregar = input("¿Desea agregar otro producto? (presiona 'S' si es así y enter para salir) ")
+
+        agregar = input("¿Desea agregar otro producto? (presiona 'S' si es así y enter para salir): ")
         if agregar.upper() == "S":
             continue
         else:
             mostrar_inventario()
-            break
+            return producto
 
 
 

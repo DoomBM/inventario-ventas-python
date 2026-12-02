@@ -1,5 +1,6 @@
 import Almacen
 import datetime
+import Historiales
 
 
 def venta():
@@ -30,12 +31,13 @@ def venta():
                 return None
             fecha = datetime.datetime.now()
             venta_realizada = {
-                "fecha" : fecha,
+                "fecha" : fecha.strftime("%d/%m/%Y %H:%M:%S"),
                 "carrito" : carrito_compras,
                 "total_compra" : total_compra,
                 "datos_pago" : datos_pago,
             }
             restar_existencias(carrito_compras)
+            Historiales.agregar_venta(venta_realizada)
 
             return venta_realizada
         elif finalizar_compra.upper() == "C":
@@ -51,7 +53,7 @@ def armar_carrito(carrito):
         buscar = input("¿Que producto buscas? (si deseas salir escribe 'salir', 'x' o simplementye da enter)")
         if buscar.lower() in ("salir", "x", ""): break
         producto = Almacen.encontrar_productos(buscar)
-        if producto is None or producto["activo"] == False:
+        if producto is None or not producto["activo"]:
             print("No se ha encontrado ese producto. Vuelve a buscar")
             continue
         ya_llevado = cantidad_en_carrito(carrito, producto["ID"])
@@ -96,9 +98,9 @@ def mostrar_carrito(carrito):
         print(f"Nombre: {recorrido['nombre']}")
         print(f"Cantidad: {recorrido['cantidad']}")
         subtotal = recorrido["precio"] * recorrido["cantidad"]
-        print(f"Precio: {subtotal}")
+        print(f"Precio: ${subtotal}")
         total += subtotal
-    print(f"Total: {total}")
+    print(f"Total: ${total}")
     return total
 
 def ultimos_cambios(carrito):
